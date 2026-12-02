@@ -9,4 +9,17 @@ State of the game:
   - What this function needs?
     * Before rendering the board, needs to validate the state diagonal, rows and columns to check if there's not a winner.
     * Render the board according, to the current state.
+
+
+| 1 | 2 | 3
+| 4 | 5 | 6
+| 7 | 8 | 9
+
+# Architecture
+* Core:
+  - It'll contain the game logic such as the game state.
+* Rendering:
+  - Contains what the user sees.
+
+
      

@@ -1,5 +1,5 @@
 // Rendering screen
-char *runGameStartScreen(){
+char* runGameStartScreen(){
     char board[] = "
       --------------- Tic tac toe ---------------
 
