@@ -12,4 +12,12 @@ run: tictactoe
 clean:
 	rm -f tictactoe
 
-.PHONY: run clean
+lint:
+	clang-tidy main.c core/game.c rendering/user.c -- $(CFLAGS) -Icore -Irendering
+
+fix:
+	clang-tidy --fix main.c core/game.c rendering/user.c -- $(CFLAGS) -Icore -Irendering
+
+.PHONY: run clean lint fix
+
+
