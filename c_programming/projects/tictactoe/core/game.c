@@ -1,26 +1,35 @@
 #include "game.h"
 #include <stdbool.h>
-/*
- * Game state logic
- * 
-*/
+
+// Macros
+#define ROWS 3
+#define COLS 3
 // https://github.com/nsf/termbox
 // https://www.geeksforgeeks.org/c/tic-tac-toe-game-in-c/
-bool isValidRowState(char board[3][3]){
-    /* It is goind to repeat: define a funtion that will calcuate.*/
-    bool currentState = false;
-    for (int row = 0; row < 3; row++){
-        if (board[row][0] == board[row][1] &&
-            board[row][1] == board[row][2] 
+bool has_col_win(int board[ROWS][COLS]){
+    bool foundWinnerInCol = false;
+    for (int col = 0; col < COLS; col++){
+        if (board[0][col] == board[1][col] &&
+            board[1][col] == board[2][col]
         ){
             currentState = true;
             return currentState;
         }
+    
     }
     return currentState;
 }
 
-bool isValidColumnState(char board[3][3]){
-    
+bool has_row_win(char board[ROWS][COLS]){
+    bool currentState = false;
+    for (int col = 0; col < COLS; col++){
+        if (board[0][col] == board[1][row] &&
+            board[1][col] == board[2][col]
+        ){
+            currentState = true;
+            return currentState;
+        }
+        return currentState;
+    }
 }
-bool isValidDiagonalState(char board[3][3]){ return false; }
+bool has_diagonal_win(char board[ROWS][COLS]){ return false; }

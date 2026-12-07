@@ -3,8 +3,8 @@
 
 #include <stdbool.h>
 
-bool isValidRowState(char board[3][3]);
-bool isValidColumnState(char board[3][3]);
-bool isValidDiagonalState(char board[3][3]);
+bool has_col_win(char board[3][3]);
+bool has_row_win(char board[3][3]);
+bool has_diagonal_win(char board[3][3]);
 
 #endif
