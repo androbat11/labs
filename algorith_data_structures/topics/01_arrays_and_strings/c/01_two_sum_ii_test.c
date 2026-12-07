@@ -9,12 +9,7 @@
  * Returns a heap-allocated array of 2 ints (1-indexed) and sets *return_size = 2.
  */
 static int *two_sum_ii(const int *numbers, int numbers_size, int target, int *return_size) {
-    (void)numbers;
-    (void)numbers_size;
-    (void)target;
-    *return_size = 0;
-    // TODO: Implement using O(N) time and O(1) extra space.
-    return NULL;
+    
 }
 
 int main(void) {

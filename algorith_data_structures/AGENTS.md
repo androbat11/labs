@@ -18,21 +18,26 @@ Whenever introducing, discussing, or working through an algorithmic problem, gui
    - Clearly state loop invariants or recurrence relations before writing code.
 4. **Interactive Dry Run**:
    - Trace the logic with a small input and edge cases using step-by-step trace tables or diagrams.
-5. **Dual Implementation & Complexity Audit**:
-   - Implement solutions in both **Rust** and **TypeScript (Bun)**.
-   - Always accompany code with unit tests (`cargo test` for Rust, `bun test` for TypeScript).
+5. **Multi-Language Implementation & Complexity Audit**:
+   - Implement solutions in **C**, **Rust**, and **TypeScript (Bun)**.
+   - Always accompany code with unit tests (`make test` for C, `cargo test` for Rust, `bun test` for TypeScript).
    - Provide an explicit Big-$O$ Time and Space complexity proof/breakdown.
 
 ---
 
 ## Language-Specific Guidelines
 
-### 1. Rust (`cargo test`)
+### 1. C (`gcc` / `make test`)
+- Emphasize manual memory management (`malloc`, `calloc`, `free`), pointer arithmetic, array bounds, and `sizeof` mechanics.
+- Compile with strict flags (`-Wall -Wextra -Werror -std=c11`) and avoid undefined behavior or memory leaks.
+- Write self-contained unit tests in `*_test.c` using `<assert.h>`.
+
+### 2. Rust (`cargo test`)
 - Emphasize ownership, borrowing, and memory layout (stack vs. heap allocation, cache locality).
 - For pointer-heavy structures (e.g., Linked Lists, Graphs), discuss idiomatic Rust trade-offs: `Option<Box<Node>>`, `Rc<RefCell<Node>>`, or index-based arena/vector representations.
 - Write idiomatic Rust using iterators where appropriate, zero-cost abstractions, and unit tests embedded via `#[cfg(test)]`.
 
-### 2. Node / Bun with TypeScript (`bun test`)
+### 3. Node / Bun with TypeScript (`bun test`)
 - Use TypeScript for strong type clarity and clean contracts.
 - Discuss JavaScript runtime realities: V8/JSC internal representations (packed arrays vs. dictionary mode), garbage collection implications, and call-stack limits on deep recursion.
 - Use Bun's native test runner (`import { describe, it, expect } from "bun:test"`).

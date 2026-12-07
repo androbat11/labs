@@ -19,5 +19,8 @@ bool isValidRowState(char board[3][3]){
     }
     return currentState;
 }
-bool isValidColumnState(char board[3][3]){ return false; }
+
+bool isValidColumnState(char board[3][3]){
+    
+}
 bool isValidDiagonalState(char board[3][3]){ return false; }
